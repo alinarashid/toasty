@@ -1,6 +1,8 @@
 package com.pluralsight.screens;
 
 import com.pluralsight.models.Order;
+import com.pluralsight.util.ReceiptWriter;
+
 import java.util.Scanner;
 
 // Shows the final order and lets the user confirm or cancel
@@ -24,7 +26,7 @@ public class CheckoutScreen {
             String choice = scanner.nextLine().trim();
 
             if (choice.equals("1")) {
-                System.out.println("Saving receipt - coming soon");
+                ReceiptWriter.saveReceipt(order);
                 System.out.println("Thank you for your order!");
                 return;
             } else if (choice.equals("0")) {
