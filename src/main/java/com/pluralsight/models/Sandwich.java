@@ -1,0 +1,99 @@
+package com.pluralsight.models;
+
+import java.util.ArrayList;
+import java.util.List;
+
+// A custom sandwich that can be added to an order
+public class Sandwich implements OrderItem {
+
+    private int size;          // 4, 8, or 12
+    private String bread;
+    private boolean toasted;
+    private List<Topping> toppings = new ArrayList<>();
+
+    // Creates a sandwich with no toppings yet
+    public Sandwich(int size, String bread, boolean toasted) {
+        this.size = size;
+        this.bread = bread;
+        this.toasted = toasted;
+    }
+
+    // Adds one topping to the sandwich
+    public void addTopping(Topping topping) {
+        toppings.add(topping);
+    }
+
+    // getters: getSize(), getBread(), isToasted(), getToppings()
+    public int getSize() {
+        return size;
+    }
+
+    public String getBread() {
+        return bread;
+    }
+
+    public boolean isToasted() {
+        return toasted;
+    }
+
+    public List<Topping> getToppings() {
+        return toppings;
+    }
+
+    // Bread price by size + all toppings
+    @Override
+    public double getPrice() {
+        double total = 0;
+
+        // Part 1: bread price (move to MenuData later)
+        if (size == 4) {
+            total = 5.50;
+        } else if (size == 8) {
+            total = 7.00;
+        } else if (size == 12) {
+            total = 8.50;
+        }
+
+        // Part 2: add each topping's price for this size
+        for (Topping t : toppings) {
+            total += t.getPrice(size);
+        }
+
+        return total;
+    }
+
+    // e.g. 8" wheat (toasted) - steak, cheddar (extra), lettuce
+    @Override
+    public String getDescription() {
+        // Start with size and bread
+        String desc = size + "\" " + bread;
+
+        // Toasted or not
+        String toastLabel = "";
+        if (toasted) {
+            toastLabel = "toasted";
+        } else {
+            toastLabel = "not toasted";
+        }
+        desc += " (" + toastLabel + ")";
+
+        // Dash before toppings
+        desc += " - ";
+
+        // Add each topping name, and (extra) if it's extra
+        for (Topping t : toppings) {
+            desc += t.getName();
+            if (t.isExtra()) {
+                desc += " (extra)";
+            }
+            desc += ", ";
+        }
+
+        // Remove the last ", " if there were toppings
+        if (!toppings.isEmpty()) {
+            desc = desc.substring(0, desc.length() - 2);
+        }
+
+        return desc;
+    }
+}
