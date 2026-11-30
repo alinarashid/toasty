@@ -1,7 +1,6 @@
 package com.pluralsight;
 
-import com.pluralsight.models.Sandwich;
-import com.pluralsight.models.Topping;
+import com.pluralsight.models.*;
 
 public class Main {
     public static void main(String[] args) {
@@ -14,9 +13,13 @@ public class Main {
         s.addTopping(new Topping("steak", "meat", true));
         s.addTopping(new Topping("cheddar", "cheese", false));
 
-        // 3. Print and check
-        System.out.println(s.getDescription());
-        System.out.printf("Price: $%.2f%n", s.getPrice());
-        System.out.println("Expected: $11.50");
+        // 3. Build a full order
+        Order order = new Order();
+        order.addItem(s);
+        order.addItem(new Drink("Large", "Coke"));
+        order.addItem(new Chips("BBQ"));
+
+        System.out.println(order.getDetails());
+        System.out.println("Expected total: $16.00");
     }
 }
