@@ -10,11 +10,13 @@ public class OrderScreen {
 
     private Scanner scanner;
     private Order order;
+    private SidesScreen sidesScreen;
 
     // Starts a brand-new empty order
     public OrderScreen(Scanner scanner) {
         this.scanner = scanner;
         this.order = new Order();
+        this.sidesScreen = new SidesScreen(scanner);
     }
 
     // Loops until the user checks out or cancels
@@ -31,10 +33,10 @@ public class OrderScreen {
                     System.out.println("Add Sandwich - coming soon");
                     break;
                 case "2":
-                    System.out.println("Add Drink - coming soon");
+                    order.addItem(sidesScreen.addDrink());
                     break;
                 case "3":
-                    System.out.println("Add Chips - coming soon");
+                    order.addItem(sidesScreen.addChips());
                     break;
                 case "4":
                     if (order.isValid()) {
