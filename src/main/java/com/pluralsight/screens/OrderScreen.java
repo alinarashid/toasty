@@ -11,12 +11,14 @@ public class OrderScreen {
     private Scanner scanner;
     private Order order;
     private SidesScreen sidesScreen;
+    private CheckoutScreen checkoutScreen;
 
     // Starts a brand-new empty order
     public OrderScreen(Scanner scanner) {
         this.scanner = scanner;
         this.order = new Order();
         this.sidesScreen = new SidesScreen(scanner);
+        this.checkoutScreen = new CheckoutScreen(scanner);
     }
 
     // Loops until the user checks out or cancels
@@ -40,7 +42,7 @@ public class OrderScreen {
                     break;
                 case "4":
                     if (order.isValid()) {
-                        System.out.println("Checkout - coming soon");
+                        checkoutScreen.display(order);
                         ordering = false;
                     } else {
                         System.out.println("Your order is empty. Add a sandwich, drink, or chips first.");
