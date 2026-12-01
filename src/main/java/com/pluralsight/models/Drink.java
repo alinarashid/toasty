@@ -1,5 +1,7 @@
 package com.pluralsight.models;
 
+import com.pluralsight.util.MenuData;
+
 // A drink that can be added to an order
 public class Drink implements OrderItem {
 
@@ -28,15 +30,7 @@ public class Drink implements OrderItem {
     // Price depends on size
     @Override
     public double getPrice() {
-        if (size.equalsIgnoreCase("Small")) {
-            return 2.00;
-        } else if (size.equalsIgnoreCase("Medium")) {
-            return 2.50;
-        } else if (size.equalsIgnoreCase("Large")) {
-            return 3.00;
-        } else {
-            return 0.00;
-        }
+        return MenuData.getDrinkPrice(size);
     }
 
     // Text shown at checkout, e.g. "Large Coke"

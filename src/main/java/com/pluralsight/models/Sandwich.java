@@ -1,5 +1,7 @@
 package com.pluralsight.models;
 
+import com.pluralsight.util.MenuData;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -48,16 +50,8 @@ public class Sandwich implements OrderItem {
     // Bread price by size + all toppings
     @Override
     public double getPrice() {
-        double total = 0;
 
-        // Part 1: bread price (move to MenuData later)
-        if (size == 4) {
-            total = 5.50;
-        } else if (size == 8) {
-            total = 7.00;
-        } else if (size == 12) {
-            total = 8.50;
-        }
+        double total = MenuData.getBreadPrice(size);
 
         // Part 2: add each topping's price for this size
         for (Topping t : toppings) {

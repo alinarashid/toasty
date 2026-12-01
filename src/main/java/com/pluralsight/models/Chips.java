@@ -1,5 +1,7 @@
 package com.pluralsight.models;
 
+import com.pluralsight.util.MenuData;
+
 // Chips that can be added to an order
 public class Chips implements OrderItem {
 
@@ -19,7 +21,7 @@ public class Chips implements OrderItem {
     // Chips are a flat price
     @Override
     public double getPrice() {
-        return 1.50;
+        return MenuData.CHIP_PRICE;
     }
 
     // Text shown at checkout, e.g. "Chips - BBQ"

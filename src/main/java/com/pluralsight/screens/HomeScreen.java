@@ -1,5 +1,7 @@
 package com.pluralsight.screens;
 
+import com.pluralsight.util.MenuData;
+
 import java.util.Scanner;
 
 // The first screen: start a new order or exit
@@ -37,7 +39,7 @@ public class HomeScreen {
 
     // Prints the home menu (restyle this later)
     private void printMenu() {
-        System.out.println("\n=== DELI-cious ===");
+        System.out.println("\n=== " + MenuData.SHOP_NAME + " ===");
         System.out.println("1) New Order");
         System.out.println("0) Exit");
         System.out.print("Choose an option: ");
