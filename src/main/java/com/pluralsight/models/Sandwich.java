@@ -40,6 +40,11 @@ public class Sandwich implements OrderItem {
         return toppings;
     }
 
+    // Changes whether the sandwich is toasted
+    public void setToasted(boolean toasted) {
+        this.toasted = toasted;
+    }
+
     // Bread price by size + all toppings
     @Override
     public double getPrice() {
