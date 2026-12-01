@@ -1,0 +1,8 @@
+DELI-cious Receipt
+Order date: 12/01/2026 10:14 AM
+--------------------------------------------
+8" Wheat (toasted) -                                    $7.00
+
+TOTAL: $7.00
+--------------------------------------------
+Thank you for your order!

@@ -12,6 +12,7 @@ public class OrderScreen {
     private Order order;
     private SidesScreen sidesScreen;
     private CheckoutScreen checkoutScreen;
+    private SandwichScreen sandwichScreen;
 
     // Starts a brand-new empty order
     public OrderScreen(Scanner scanner) {
@@ -19,6 +20,7 @@ public class OrderScreen {
         this.order = new Order();
         this.sidesScreen = new SidesScreen(scanner);
         this.checkoutScreen = new CheckoutScreen(scanner);
+        this.sandwichScreen = new SandwichScreen(scanner);
     }
 
     // Loops until the user checks out or cancels
@@ -32,7 +34,7 @@ public class OrderScreen {
 
             switch (choice) {
                 case "1":
-                    System.out.println("Add Sandwich - coming soon");
+                    order.addItem(sandwichScreen.buildSandwich());
                     break;
                 case "2":
                     order.addItem(sidesScreen.addDrink());
