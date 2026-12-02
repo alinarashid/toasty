@@ -6,7 +6,12 @@ import java.util.List;
 // A customer's order: holds sandwiches, drinks, and chips
 public class Order {
 
+    private String customerName = "";
     private List<OrderItem> items = new ArrayList<>();
+
+    public String getCustomerName() {
+        return customerName;
+    }
 
     // Adds any item (sandwich, drink, or chips)
     public void addItem(OrderItem item) {
@@ -41,4 +46,29 @@ public class Order {
     public boolean isValid() {
         return !items.isEmpty();
     }
+
+
+    // Rough wait time: 3 min base, +2 per sandwich, +1 if it's toasted
+    public int getEstimatedMinutes() {
+        int minutes = 3;
+        for (OrderItem item : items) {
+            if (item instanceof Sandwich) {
+                Sandwich s = (Sandwich) item;
+                minutes += 2;
+                if (s.isToasted()) {
+                    minutes += 1;
+                }
+            }
+        }
+        return minutes;
+    }
+
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
+    }
+
+
+
+
+
 }

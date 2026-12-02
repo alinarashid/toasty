@@ -14,4 +14,9 @@ public class BLT extends Sandwich {
         addTopping(new Topping("Ranch", "sauce", false));
     }
 
+    @Override
+    public String getName() {
+        return "BLT";
+    }
+
 }

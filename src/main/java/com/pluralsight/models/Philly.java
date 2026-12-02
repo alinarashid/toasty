@@ -12,4 +12,9 @@ public class Philly extends Sandwich {
 
 
     }
+
+    @Override
+    public String getName() {
+        return "Philly Cheese Steak";
+    }
 }
