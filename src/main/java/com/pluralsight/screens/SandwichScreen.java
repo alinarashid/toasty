@@ -1,8 +1,11 @@
 package com.pluralsight.screens;
 
+import com.pluralsight.models.BLT;
+import com.pluralsight.models.Philly;
 import com.pluralsight.models.Sandwich;
 
 import java.util.Arrays;
+import java.util.List;
 import java.util.Scanner;
 
 import static com.pluralsight.util.InputHelper.pickOption;
@@ -16,13 +19,55 @@ public class SandwichScreen {
 
     // Option
     private static final String[] YES_NO = {"Yes", "No"};
+    private static final String[] SANDWICH_TYPES = {"Build your own", "Signature sandwich"};
+    private static final String[] SIGNATURES = {"BLT", "Philly Cheese Steak"};
+    private static final String[] CUSTOMIZE = {"Add toppings", "Remove a topping", "Done"};
 
     public SandwichScreen(Scanner scanner) {
         this.scanner = scanner;
     }
 
-    // Asks each step in order and returns the finished sandwich
+    // First question: custom or signature?
     public Sandwich buildSandwich() {
+        String type = pickOption(scanner, "What kind of sandwich?", SANDWICH_TYPES);
+        if (type.equals("Signature sandwich")) {
+            return buildSignature();
+        }
+        return buildCustom();
+    }
+
+    // Start from a preset sandwich, then let the customer change it
+    private Sandwich buildSignature() {
+        String pick = pickOption(scanner, "Choose a signature sandwich:", SIGNATURES);
+
+        Sandwich sandwich;
+        if (pick.equals("BLT")) {
+            sandwich = new BLT();
+        } else {
+            sandwich = new Philly();
+        }
+
+        while (true) {
+            System.out.println("\nYour sandwich: " + sandwich.getDescription());
+            String action = pickOption(scanner, "Customize it?", CUSTOMIZE);
+
+            if (action.equals("Done")) {
+                return sandwich;
+            } else if (action.equals("Add toppings")) {
+                addToppings(sandwich, "Meats", MenuData.MEATS, "meat", true);
+                addToppings(sandwich, "Cheeses", MenuData.CHEESES, "cheese", true);
+                addToppings(sandwich, "Other toppings", MenuData.REGULAR, "regular", false);
+                addToppings(sandwich, "Sauces", MenuData.SAUCES, "sauce", false);
+                addToppings(sandwich, "Sides", MenuData.SIDES, "side", false);
+            } else {
+                removeOneTopping(sandwich);
+            }
+        }
+    }
+
+
+    // Asks each step in order and returns the finished sandwich
+    private Sandwich buildCustom() {
         String bread = pickOption(scanner, "Select your bread:", MenuData.BREADS);
         int size = Integer.parseInt(pickOption(scanner, "Sandwich size (inches):", MenuData.SIZES));
 
@@ -69,5 +114,29 @@ public class SandwichScreen {
             System.out.println("Added " + choice + (extra ? " (extra)" : ""));
         }
     }
+
+    // Shows the sandwich's current toppings and removes the one they pick
+    private void removeOneTopping(Sandwich sandwich) {
+        List<Topping> current = sandwich.getToppings();
+
+        if (current.isEmpty()) {
+            System.out.println("There are no toppings to remove.");
+            return;
+        }
+
+        // Turn the toppings into a list of names, plus "Done"
+        String[] names = new String[current.size() + 1];
+        for (int i = 0; i < current.size(); i++) {
+            names[i] = current.get(i).getName();
+        }
+        names[current.size()] = "Done";
+
+        String choice = pickOption(scanner, "Remove which topping?",names);
+        if (!choice.equals("Done")) {
+            sandwich.removeTopping(choice);
+            System.out.println("Removed " + choice);
+        }
+    }
+
 
 }
