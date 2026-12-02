@@ -29,6 +29,4 @@ public class SidesScreen {
         String type = pickOption(scanner, "Choose your chips:", MenuData.CHIP_TYPES);
         return new Chips(type);
     }
-
-
 }
