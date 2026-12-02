@@ -71,10 +71,10 @@ public class ReceiptWriter {
         // Footer
         r.append(center(name + ", we'll call you when it's")).append("\n");
         r.append(center("toasty!")).append("\n");
-        r.append(center("ready in about " + order.getEstimatedMinutes() + " minutes")).append("\n");
+        r.append(center("Ready in about " + order.getEstimatedMinutes() + " minutes")).append("\n");
         r.append(DASHES).append("\n");
-        r.append(center("how did we do?  ★ ★ ★ ★ ★")).append("\n");
-        r.append(center("thanks for toasting with us!")).append("\n");
+        r.append(center("How did we do?  ★ ★ ★ ★ ★")).append("\n");
+        r.append(center("Thanks for toasting with us!")).append("\n");
         r.append(DASHES).append("\n");
         return r.toString();
     }

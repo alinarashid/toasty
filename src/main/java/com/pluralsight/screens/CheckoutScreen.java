@@ -57,12 +57,19 @@ public class CheckoutScreen {
     }
 
     // Orange header, cream body with each item, green total bar
-    private void printOrderCard(Order order) {
+    // (public + static so the Order screen can show the same card)
+    public static void printOrderCard(Order order) {
         List<OrderItem> items = order.getItems();
         String count = items.size() + (items.size() == 1 ? " item " : " items ");
 
         System.out.println(Style.BG_ORANGE + Style.BOLD + Style.DARK
                 + Style.padRight(ReceiptWriter.leftRight(" YOUR ORDER", count, WIDTH), WIDTH) + Style.RESET);
+
+        if (items.isEmpty()) {
+            System.out.println(Style.BG_CREAM + TOPPING_TEXT
+                    + Style.padRight(" Nothing yet. Let's add something tasty!", WIDTH) + Style.RESET);
+            return;
+        }
 
         for (int i = 0; i < items.size(); i++) {
             List<String> lines = ReceiptWriter.itemLines(items.get(i), WIDTH - 2);
@@ -86,7 +93,8 @@ public class CheckoutScreen {
             System.out.print("\n" + Style.YELLOW + "› " + Style.RESET + "Name for your order: ");
             String name = scanner.nextLine().trim();
             if (!name.isEmpty() && name.length() <= 20) {
-                return name;
+                // Capitalize the first letter: "sarah" -> "Sarah"
+                return name.substring(0, 1).toUpperCase() + name.substring(1);
             }
             System.out.println(Style.color("Please enter a name (up to 20 characters).", Style.RED));
         }

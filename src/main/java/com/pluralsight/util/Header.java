@@ -33,11 +33,11 @@ public class Header {
     public static final String LOGO_BOTTOM = " █  █▄█ █▀█ ▄█  █   █ ";
 
     private static final String[] TIPS = {
-            "try a signature sandwich for a quick order",
-            "extra meat or cheese? we'll ask after each pick",
-            "toasted sandwiches get the golden treatment",
-            "you can add drinks and chips without a sandwich",
-            "changed your mind? remove toppings from signatures"
+            "Try a signature sandwich for a quick order",
+            "Extra meat or cheese? We'll ask after each pick",
+            "Toasted sandwiches get the golden treatment",
+            "You can add drinks and chips without a sandwich",
+            "Changed your mind? Remove toppings from signatures"
     };
 
     private static final Random random = new Random();
@@ -51,7 +51,7 @@ public class Header {
                 Style.color(LOGO_BOTTOM, Style.YELLOW),
                 "",
                 Style.color(MenuData.TAGLINE, Style.LIGHT),
-                Style.color("✻ sandwich kiosk · ", Style.GREY) + Style.color("kitchen is open", Style.GREEN)
+                Style.color("✻ Sandwich kiosk · ", Style.GREY) + Style.color("Kitchen is open", Style.GREEN)
         };
 
         System.out.println();
@@ -63,6 +63,6 @@ public class Header {
 
         String tip = TIPS[random.nextInt(TIPS.length)];
         System.out.println();
-        System.out.println(" " + Style.color("tip", Style.YELLOW) + Style.color(" · " + tip, Style.GREY));
+        System.out.println(" " + Style.color("Tip", Style.YELLOW) + Style.color(" · " + tip, Style.GREY));
     }
 }
