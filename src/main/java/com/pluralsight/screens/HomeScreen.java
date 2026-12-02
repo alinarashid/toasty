@@ -1,6 +1,7 @@
 package com.pluralsight.screens;
 
 import com.pluralsight.util.MenuData;
+import com.pluralsight.util.Style;
 
 import java.util.Scanner;
 
@@ -39,7 +40,7 @@ public class HomeScreen {
 
     // Prints the home menu (restyle this later)
     private void printMenu() {
-        System.out.println("\n=== " + MenuData.SHOP_NAME + " ===");
+        System.out.println("\n=== " + Style.color(MenuData.SHOP_NAME, Style.ORANGE) + " ===");
         System.out.println("1) New Order");
         System.out.println("0) Exit");
         System.out.print("Choose an option: ");
