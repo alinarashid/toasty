@@ -32,16 +32,6 @@ public class Order {
         return total;
     }
 
-    // Order details for checkout and the receipt
-    public String getDetails() {
-        String details = "";
-        for (OrderItem item : items) {
-            details += String.format("%-55s $%.2f%n", item.getDescription(), item.getPrice());
-        }
-        details += String.format("%nTOTAL: $%.2f", getTotal());
-        return details;
-    }
-
     // An order needs at least one item to check out
     public boolean isValid() {
         return !items.isEmpty();
