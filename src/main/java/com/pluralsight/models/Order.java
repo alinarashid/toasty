@@ -13,6 +13,10 @@ public class Order {
         return customerName;
     }
 
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
+    }
+
     // Adds any item (sandwich, drink, or chips)
     public void addItem(OrderItem item) {
         items.add(item);
@@ -37,7 +41,6 @@ public class Order {
         return !items.isEmpty();
     }
 
-
     // Rough wait time: 3 min base, +2 per sandwich, +1 if it's toasted
     public int getEstimatedMinutes() {
         int minutes = 3;
@@ -52,13 +55,4 @@ public class Order {
         }
         return minutes;
     }
-
-    public void setCustomerName(String customerName) {
-        this.customerName = customerName;
-    }
-
-
-
-
-
 }
