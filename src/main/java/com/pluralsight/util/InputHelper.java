@@ -2,10 +2,31 @@ package com.pluralsight.util;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 import java.util.Scanner;
 
 // Shared input helpers used by all screens
 public class InputHelper {
+
+    // Friendly, random error messages (%s = the valid choices, like "1 to 4" or "1 or 0")
+    private static final String[] OOPS = {
+            "Oops, butterfingers! 🧈 Pick %s.",
+            "Typos happen to the best of us. Try %s 🙂",
+            "No worries, even toast gets burnt sometimes 🍞 Try %s.",
+            "Hmm, that one's a little undercooked. Try %s."
+    };
+
+    private static final Random random = new Random();
+
+    // A random friendly error for a numbered list: "...Try 1 to 4"
+    public static String oops(int count) {
+        return oops("1 to " + count);
+    }
+
+    // A random friendly error with your own wording: "...Try 1 or 0"
+    public static String oops(String validChoices) {
+        return String.format(OOPS[random.nextInt(OOPS.length)], validChoices);
+    }
 
     // Simple version: just the menu card
     public static String pickOption(Scanner scanner, String title, String[] options) {
@@ -67,7 +88,7 @@ public class InputHelper {
             } catch (NumberFormatException e) {
                 // not a number
             }
-            error = "Invalid choice. Try again.";
+            error = oops(options.length);
             if (sidePanel == null) {
                 System.out.println(Style.color(error, Style.RED));
                 error = null;
