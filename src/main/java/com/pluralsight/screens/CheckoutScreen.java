@@ -1,12 +1,20 @@
 package com.pluralsight.screens;
 
 import com.pluralsight.models.Order;
+import com.pluralsight.models.OrderItem;
+import com.pluralsight.models.Sandwich;
+import com.pluralsight.util.MenuData;
 import com.pluralsight.util.ReceiptWriter;
+import com.pluralsight.util.Style;
 
+import java.util.List;
 import java.util.Scanner;
 
-// Shows the final order and lets the user confirm or cancel
+// Shows the order as a solid card, asks for a name, then confirm or cancel
 public class CheckoutScreen {
+
+    private static final int WIDTH = 44;
+    private static final String TOPPING_TEXT = "\u001B[38;5;137m";   // softer brown for details
 
     private Scanner scanner;
 
@@ -15,26 +23,72 @@ public class CheckoutScreen {
     }
 
     public void display(Order order) {
-        System.out.println("\n========== CHECKOUT ==========");
-        System.out.println(order.getDetails());
-        System.out.println("==============================");
+        Style.clearScreen();
+        System.out.println();
+        System.out.println(" " + Style.color(MenuData.SHOP_NAME, Style.ORANGE) + Style.color(" · checkout", Style.GREY));
+        System.out.println();
+        printOrderCard(order);
+
+        String name = askName();
+        order.setCustomerName(name);
 
         while (true) {
-            System.out.println("1) Confirm");
-            System.out.println("0) Cancel");
-            System.out.print("Choose an option: ");
+            System.out.println();
+            System.out.println(Style.cardHeader("Ready, " + name + "?"));
+            System.out.println(Style.cardDone(1, "Confirm and pay"));
+            System.out.println(Style.cardExit(0, "Cancel order"));
+            System.out.print(Style.prompt());
             String choice = scanner.nextLine().trim();
 
             if (choice.equals("1")) {
+                System.out.println();
                 ReceiptWriter.saveReceipt(order);
-                System.out.println("Thank you for your order!");
+                System.out.println();
+                System.out.println(" " + Style.color("✔ Thanks, " + name + "! We'll call you when it's toasty 🍞", Style.GREEN));
+                System.out.println(" " + Style.color("Ready in about " + order.getEstimatedMinutes() + " minutes.", Style.GREY));
                 return;
             } else if (choice.equals("0")) {
-                System.out.println("Order cancelled.");
+                System.out.println(Style.color("Order cancelled.", Style.GREY));
                 return;
             } else {
-                System.out.println("Invalid choice. Please enter 1 or 0.");
+                System.out.println(Style.color("Invalid choice. Please enter 1 or 0.", Style.RED));
             }
+        }
+    }
+
+    // Orange header, cream body with each item, green total bar
+    private void printOrderCard(Order order) {
+        List<OrderItem> items = order.getItems();
+        String count = items.size() + (items.size() == 1 ? " item " : " items ");
+
+        System.out.println(Style.BG_ORANGE + Style.BOLD + Style.DARK
+                + Style.padRight(ReceiptWriter.leftRight(" YOUR ORDER", count, WIDTH), WIDTH) + Style.RESET);
+
+        for (int i = 0; i < items.size(); i++) {
+            List<String> lines = ReceiptWriter.itemLines(items.get(i), WIDTH - 2);
+            for (int j = 0; j < lines.size(); j++) {
+                String color = (j == 0) ? Style.BROWN : TOPPING_TEXT;
+                System.out.println(Style.BG_CREAM + color + Style.padRight(" " + lines.get(j), WIDTH) + Style.RESET);
+            }
+            if (items.get(i) instanceof Sandwich && i < items.size() - 1) {
+                System.out.println(Style.BG_CREAM + " ".repeat(WIDTH) + Style.RESET);
+            }
+        }
+
+        String total = String.format("$%.2f ", order.getTotal());
+        System.out.println(Style.BG_GREEN + Style.BOLD + Style.DARK
+                + Style.padRight(ReceiptWriter.leftRight(" TOTAL", total, WIDTH), WIDTH) + Style.RESET);
+    }
+
+    // Keeps asking until they type a name (up to 20 characters)
+    private String askName() {
+        while (true) {
+            System.out.print("\n" + Style.YELLOW + "› " + Style.RESET + "Name for your order: ");
+            String name = scanner.nextLine().trim();
+            if (!name.isEmpty() && name.length() <= 20) {
+                return name;
+            }
+            System.out.println(Style.color("Please enter a name (up to 20 characters).", Style.RED));
         }
     }
 }

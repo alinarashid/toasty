@@ -29,8 +29,8 @@ public class Header {
     );
 
     // Two-tone block logo: orange top, golden bottom
-    private static final String LOGO_TOP = "▀█▀ █▀█ ▄▀█ █▀ ▀█▀ █▄█";
-    private static final String LOGO_BOTTOM = " █  █▄█ █▀█ ▄█  █   █ ";
+    public static final String LOGO_TOP = "▀█▀ █▀█ ▄▀█ █▀ ▀█▀ █▄█";
+    public static final String LOGO_BOTTOM = " █  █▄█ █▀█ ▄█  █   █ ";
 
     private static final String[] TIPS = {
             "try a signature sandwich for a quick order",
