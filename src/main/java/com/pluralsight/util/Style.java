@@ -70,6 +70,22 @@ public class Style {
         return BG_GREY + LIGHT + padRight("" + badge + " " + label, CARD_WIDTH) + RESET;
     }
 
+    // Step tracker pills: green = done, orange = now, grey = still to come
+    public static String tracker(String[] steps, int current) {
+        StringBuilder line = new StringBuilder();
+        for (int i = 0; i < steps.length; i++) {
+            if (i < current) {
+                line.append(BG_GREEN).append(DARK);
+            } else if (i == current) {
+                line.append(BG_ORANGE).append(BOLD).append(DARK);
+            } else {
+                line.append(BG_GREY).append(LIGHT);
+            }
+            line.append(" ").append(steps[i]).append(" ").append(RESET).append(" ");
+        }
+        return line.toString();
+    }
+
     // The "› Choose:" prompt
     public static String prompt() {
         return "\n" + YELLOW + "› " + RESET + "Choose: ";

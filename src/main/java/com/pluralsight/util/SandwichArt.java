@@ -26,24 +26,24 @@ public class SandwichArt {
     };
     private static final String[] MEAT = {
             "AaAaAaAaAaAaAaAaAaAaAaAa",
-            ".Aa.aA.Aa.aA.Aa.aA.Aa.a."
+            ".AaaaAaAaaaAaAaaaAaAaaa."
     };
     private static final String[] CHEESE = {
             ".AAAAAAAAAAAAAAAAAAAAAA.",
-            "..aA.A..aA..A.aA..A.A..."
+            ".aaAaAaaaAaaAaaAaaAaAaa."
     };
     private static final String[] LETTUCE = {
             "aAaAAaAaAAaAaAAaAaAAaAaA",
-            ".A.aA.A.aA.A.aA.A.aA.A.."
+            ".AaaAaAaaAaAaaAaAaaAaAa."
     };
     private static final String[] TOMATOES = {
-            ".AAAA..AAAA..AAAA..AAAA."
+            ".AAAAaaAAAAaaAAAAaaAAAA."
     };
     private static final String[] VEGGIE = {
-            ".A.Aa..A.aA..A.Aa..A.aA."
+            ".AaAaaaAaaAaaAaAaaaAaaA."
     };
     private static final String[] SAUCE = {
-            "..a.aa.a.aa.a.aa.a.aa.a."
+            ".aaaaaaaaaaaaaaaaaaaaaa."
     };
 
     // ---------- Colors: {main, second} from the 256-color palette ----------
@@ -113,6 +113,32 @@ public class SandwichArt {
         addStrip(rows, BOTTOM_BUN, breadColors);
 
         return PixelArt.render(rows);
+    }
+
+    // The right-hand panel: pixel sandwich + list of toppings + price, side by side
+    public static List<String> panel(Sandwich sandwich) {
+        List<String> art = draw(sandwich);
+
+        List<String> info = new ArrayList<>();
+        info.add(Style.color(sandwich.getSize() + "\" " + sandwich.getBread()
+                + (sandwich.isToasted() ? ", toasted" : ""), Style.GREY));
+        info.add("");
+        for (Topping t : sandwich.getToppings()) {
+            int[] colors = COLORS.getOrDefault(t.getName(), new int[]{250, 245});
+            String square = "\u001B[38;5;" + colors[0] + "m" + "■ " + Style.RESET;
+            info.add(square + t.getName() + (t.isExtra() ? Style.color(" (extra)", Style.GREY) : ""));
+        }
+        info.add("");
+        info.add(Style.BG_GREEN + Style.DARK + String.format(" $%.2f ", sandwich.getPrice()) + Style.RESET);
+
+        List<String> panel = new ArrayList<>();
+        int rows = Math.max(art.size(), info.size());
+        for (int i = 0; i < rows; i++) {
+            String left = (i < art.size()) ? art.get(i) : "";
+            String right = (i < info.size()) ? info.get(i) : "";
+            panel.add(Style.padRight(left, 24) + "   " + right);
+        }
+        return panel;
     }
 
     // Picks the strip shape for a topping (sides are not drawn)
