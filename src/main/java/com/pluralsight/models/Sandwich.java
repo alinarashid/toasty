@@ -25,6 +25,16 @@ public class Sandwich implements OrderItem {
         toppings.add(topping);
     }
 
+    // Removes the first topping with this name (e.g. "Ranch")
+    public void removeTopping(String name) {
+        for (int i = 0; i < toppings.size(); i++) {
+            if (toppings.get(i).getName().equals(name)) {
+                toppings.remove(i);
+                return;
+            }
+        }
+    }
+
     // getters: getSize(), getBread(), isToasted(), getToppings()
     public int getSize() {
         return size;
