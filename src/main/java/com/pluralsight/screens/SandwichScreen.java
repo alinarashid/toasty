@@ -14,16 +14,8 @@ public class SandwichScreen {
 
     private Scanner scanner;
 
-    // Options (move to MenuData later)
-//    private static final String[] BREADS = {"White", "Wheat", "Rye", "Wrap"};
-//    private static final String[] SIZES = {"4", "8", "12"};
+    // Option
     private static final String[] YES_NO = {"Yes", "No"};
-//    private static final String[] MEATS = {"Steak", "Ham", "Salami", "Roast Beef", "Chicken", "Bacon"};
-//    private static final String[] CHEESES = {"American", "Provolone", "Cheddar", "Swiss"};
-//    private static final String[] REGULAR = {"Lettuce", "Peppers", "Onions", "Tomatoes", "Jalapeños",
-//            "Cucumbers", "Pickles", "Guacamole", "Mushrooms"};
-//    private static final String[] SAUCES = {"Mayo", "Mustard", "Ketchup", "Ranch", "Thousand Island", "Vinaigrette"};
-//    private static final String[] SIDES = {"Au Jus", "Sauce"};
 
     public SandwichScreen(Scanner scanner) {
         this.scanner = scanner;
