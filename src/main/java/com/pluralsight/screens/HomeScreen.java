@@ -30,7 +30,7 @@ public class HomeScreen {
                     orderScreen.display();
                     break;
                 case "0":
-                    System.out.println("Thanks for visiting! Goodbye.");
+                    Header.printGoodbye();
                     running = false;
                     break;
                 default:

@@ -67,6 +67,25 @@ public class Header {
         System.out.println(" " + Style.color("Tip", Style.YELLOW) + Style.color(" · " + tip, Style.GREY));
     }
 
+    // Goodbye screen: the mascot + a warm send-off
+    public static void printGoodbye() {
+        List<String> mascot = PixelArt.render(MASCOT, MASCOT_COLORS);
+
+        String[] right = {
+                "",
+                Style.color("Thanks for visiting " + MenuData.SHOP_NAME + "!", Style.ORANGE),
+                Style.color("Stay golden ✨ See you soon.", Style.CREAM),
+                "",
+                ""
+        };
+
+        System.out.println();
+        for (int i = 0; i < mascot.size(); i++) {
+            System.out.println(" " + Style.padRight(mascot.get(i), 12) + "   " + right[i]);
+        }
+        System.out.println();
+    }
+
     // "Good morning" / "Good afternoon" / "Good evening" based on the clock
     private static String greeting() {
         int hour = LocalTime.now().getHour();   // 0 to 23
