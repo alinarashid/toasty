@@ -5,6 +5,7 @@ import com.pluralsight.models.OrderItem;
 import com.pluralsight.models.Sandwich;
 import com.pluralsight.util.MenuData;
 import com.pluralsight.util.ReceiptWriter;
+import com.pluralsight.util.InputHelper;
 import com.pluralsight.util.Style;
 
 import java.util.List;
@@ -51,7 +52,7 @@ public class CheckoutScreen {
                 System.out.println(Style.color("Order cancelled.", Style.GREY));
                 return;
             } else {
-                System.out.println(Style.color("Invalid choice. Please enter 1 or 0.", Style.RED));
+                System.out.println(Style.color(InputHelper.oops("1 or 0"), Style.RED));
             }
         }
     }

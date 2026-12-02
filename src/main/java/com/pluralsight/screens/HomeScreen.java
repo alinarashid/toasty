@@ -1,6 +1,7 @@
 package com.pluralsight.screens;
 
 import com.pluralsight.util.Header;
+import com.pluralsight.util.InputHelper;
 import com.pluralsight.util.Style;
 
 import java.util.Scanner;
@@ -33,7 +34,7 @@ public class HomeScreen {
                     running = false;
                     break;
                 default:
-                    System.out.println("Invalid choice. Please enter 1 or 0.");
+                    System.out.println(Style.color(InputHelper.oops("1 or 0"), Style.RED));
             }
         }
     }

@@ -4,6 +4,7 @@ import com.pluralsight.models.Order;
 import com.pluralsight.models.OrderItem;
 import com.pluralsight.util.ReceiptWriter;
 
+import com.pluralsight.util.InputHelper;
 import com.pluralsight.util.Style;
 
 import java.util.List;
@@ -59,7 +60,7 @@ public class OrderScreen {
                     ordering = false;
                     break;
                 default:
-                    System.out.println("Invalid choice. Please enter 0-4.");
+                    System.out.println(Style.color(InputHelper.oops("0 to 4"), Style.RED));
             }
         }
     }
