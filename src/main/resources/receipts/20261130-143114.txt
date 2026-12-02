@@ -1,8 +1,0 @@
-DELI-cious Receipt
-Order date: 11/30/2026 02:31 PM
---------------------------------------------
-Chips - Plain                                           $1.50
-
-TOTAL: $1.50
---------------------------------------------
-Thank you for your order!

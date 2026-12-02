@@ -13,11 +13,6 @@ public class SidesScreen {
 
     private Scanner scanner;
 
-    // Options (move to MenuData later)
-//    private static final String[] DRINK_SIZES = {"Small", "Medium", "Large"};
-//    private static final String[] DRINK_FLAVORS = {"Coke", "Sprite", "Lemonade", "Iced Tea"};
-//    private static final String[] CHIP_TYPES = {"Plain", "BBQ", "Sour Cream & Onion", "Salt & Vinegar"};
-
     public SidesScreen(Scanner scanner) {
         this.scanner = scanner;
     }

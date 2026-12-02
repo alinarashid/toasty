@@ -21,7 +21,7 @@ public class ReceiptWriter {
 
         // 2. Write the receipt
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(fileName))) {
-            writer.write("DELI-cious Receipt\n");
+            writer.write(MenuData.SHOP_NAME + " Receipt\n");
             writer.write("Order date: " + now.format(DateTimeFormatter.ofPattern("MM/dd/yyyy hh:mm a")) + "\n");
             writer.write("--------------------------------------------\n");
             writer.write(order.getDetails());
