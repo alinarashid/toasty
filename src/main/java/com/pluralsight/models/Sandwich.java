@@ -92,8 +92,10 @@ public class Sandwich implements OrderItem {
         }
         desc += " (" + toastLabel + ")";
 
-        // Dash before toppings
-        desc += " - ";
+        // Dash before toppings (only if there are any)
+        if (!toppings.isEmpty()) {
+            desc += " - ";
+        }
 
         // Add each topping name, and (extra) if it's extra
         for (Topping t : toppings) {
