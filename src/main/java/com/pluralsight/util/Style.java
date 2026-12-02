@@ -16,6 +16,9 @@ public class Style {
     public static final String DARK = "\u001B[38;5;234m";     // text on fills
     public static final String BROWN = "\u001B[38;5;94m";     // text on cream
     public static final String LIGHT = "\u001B[38;5;252m";    // text on dark grey
+    public static final String CREAM = "\u001B[38;5;223m";    // item names (draft order)
+    public static final String GOLD = "\u001B[38;5;214m";     // prices (draft order)
+    public static final String TAN = "\u001B[38;5;137m";      // details (sizes, toppings)
 
     // Background colors (same codes, but 48 instead of 38)
     public static final String BG_ORANGE = "\u001B[48;5;208m";     // card header
