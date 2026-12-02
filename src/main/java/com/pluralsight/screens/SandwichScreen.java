@@ -13,6 +13,7 @@ import com.pluralsight.models.Topping;
 import com.pluralsight.util.MenuData;
 import com.pluralsight.util.SandwichArt;
 import com.pluralsight.util.Style;
+import com.pluralsight.util.ToastAnimation;
 
 // Walks the customer through building a sandwich
 public class SandwichScreen {
@@ -92,6 +93,11 @@ public class SandwichScreen {
         String toastedText = pickOption(scanner, "Would you like it toasted?", YES_NO,
                 SandwichArt.panel(sandwich), Style.tracker(STEPS, 7));
         sandwich.setToasted(toastedText.equals("Yes"));
+
+        if (sandwich.isToasted()) {
+            ToastAnimation.play(sandwich);
+        }
+
 
         return sandwich;
     }
