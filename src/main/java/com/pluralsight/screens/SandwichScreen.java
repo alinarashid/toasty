@@ -11,6 +11,7 @@ import java.util.Scanner;
 import static com.pluralsight.util.InputHelper.pickOption;
 import com.pluralsight.models.Topping;
 import com.pluralsight.util.MenuData;
+import com.pluralsight.util.SandwichArt;
 
 // Walks the customer through building a sandwich
 public class SandwichScreen {
@@ -48,6 +49,10 @@ public class SandwichScreen {
         }
 
         while (true) {
+            System.out.println();
+            for (String line : SandwichArt.draw(sandwich)) {
+                System.out.println("  " + line);
+            }
             System.out.println("\nYour sandwich: " + sandwich.getDescription());
             String action = pickOption(scanner, "Customize it?", CUSTOMIZE);
 
