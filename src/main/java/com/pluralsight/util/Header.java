@@ -1,5 +1,6 @@
 package com.pluralsight.util;
 
+import java.time.LocalTime;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
@@ -49,7 +50,7 @@ public class Header {
         String[] right = {
                 Style.color(LOGO_TOP, Style.ORANGE),
                 Style.color(LOGO_BOTTOM, Style.YELLOW),
-                "",
+                Style.color(greeting() + "! What are we toasting today?", Style.CREAM),
                 Style.color(MenuData.TAGLINE, Style.LIGHT),
                 Style.color("✻ Sandwich kiosk · ", Style.GREY) + Style.color("Kitchen is open", Style.GREEN)
         };
@@ -64,5 +65,17 @@ public class Header {
         String tip = TIPS[random.nextInt(TIPS.length)];
         System.out.println();
         System.out.println(" " + Style.color("Tip", Style.YELLOW) + Style.color(" · " + tip, Style.GREY));
+    }
+
+    // "Good morning" / "Good afternoon" / "Good evening" based on the clock
+    private static String greeting() {
+        int hour = LocalTime.now().getHour();   // 0 to 23
+        if (hour < 12) {
+            return "Good morning";
+        } else if (hour < 17) {
+            return "Good afternoon";
+        } else {
+            return "Good evening";
+        }
     }
 }
