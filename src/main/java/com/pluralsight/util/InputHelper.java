@@ -5,14 +5,19 @@ import java.util.Scanner;
 // Shared input helpers used by all screens
 public class InputHelper {
 
-    // Shows a numbered list and keeps asking until the choice is valid
+    // Shows a numbered menu card and keeps asking until the choice is valid
     public static String pickOption(Scanner scanner, String title, String[] options) {
         while (true) {
-            System.out.println("\n" + title);
+            System.out.println();
+            System.out.println(Style.cardHeader(title.replace(":", "")));
             for (int i = 0; i < options.length; i++) {
-                System.out.println((i + 1) + ") " + options[i]);
+                if (options[i].equals("Done")) {
+                    System.out.println(Style.cardDone(i + 1, options[i]));
+                } else {
+                    System.out.println(Style.cardOption(i + 1, options[i]));
+                }
             }
-            System.out.print("Choose: ");
+            System.out.print(Style.prompt());
             String input = scanner.nextLine().trim();
 
             try {
@@ -23,7 +28,7 @@ public class InputHelper {
             } catch (NumberFormatException e) {
                 // not a number
             }
-            System.out.println("Invalid choice. Try again.");
+            System.out.println(Style.color("Invalid choice. Try again.", Style.RED));
         }
     }
 }

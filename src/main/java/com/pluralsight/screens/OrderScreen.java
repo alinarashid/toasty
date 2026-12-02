@@ -3,6 +3,8 @@ package com.pluralsight.screens;
 import com.pluralsight.models.Order;
 import com.pluralsight.models.OrderItem;
 
+import com.pluralsight.util.Style;
+
 import java.util.Scanner;
 
 // Build an order: add items, check out, or cancel
@@ -72,13 +74,15 @@ public class OrderScreen {
         }
     }
 
-    // Prints the order menu
+    // Prints the order menu as a solid card
     private void printMenu() {
-        System.out.println("\n1) Add Sandwich");
-        System.out.println("2) Add Drink");
-        System.out.println("3) Add Chips");
-        System.out.println("4) Checkout");
-        System.out.println("0) Cancel Order");
-        System.out.print("Choose an option: ");
+        System.out.println();
+        System.out.println(Style.cardHeader("What would you like?"));
+        System.out.println(Style.cardOption(1, "Add sandwich"));
+        System.out.println(Style.cardOption(2, "Add drink"));
+        System.out.println(Style.cardOption(3, "Add chips"));
+        System.out.println(Style.cardDone(4, "Checkout"));
+        System.out.println(Style.cardExit(0, "Cancel order"));
+        System.out.print(Style.prompt());
     }
 }

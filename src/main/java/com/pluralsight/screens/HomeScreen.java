@@ -38,11 +38,13 @@ public class HomeScreen {
         }
     }
 
-    // Prints the home menu (restyle this later)
+    // Prints the home menu as a solid card
     private void printMenu() {
-        System.out.println("\n=== " + Style.color(MenuData.SHOP_NAME, Style.ORANGE) + " ===");
-        System.out.println("1) New Order");
-        System.out.println("0) Exit");
-        System.out.print("Choose an option: ");
+        System.out.println("\n" + Style.color(MenuData.SHOP_NAME, Style.ORANGE) + "  " + Style.color(MenuData.TAGLINE, Style.GREY));
+        System.out.println();
+        System.out.println(Style.cardHeader("Home"));
+        System.out.println(Style.cardOption(1, "New order"));
+        System.out.println(Style.cardExit(0, "Exit"));
+        System.out.print(Style.prompt());
     }
 }
