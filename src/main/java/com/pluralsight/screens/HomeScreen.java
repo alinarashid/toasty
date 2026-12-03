@@ -15,23 +15,27 @@ public class HomeScreen {
 
     // Saves the shared Scanner that Main passes in
     public HomeScreen(Scanner scanner) {
-        this.scanner = scanner;   // this.scanner = the field, scanner = what was passed in
+        // this.scanner is the field, scanner is what was passed in
+        this.scanner = scanner;
     }
 
     // Shows the home menu over and over until the customer picks Exit
     public void display() {
-        boolean running = true;   // flips to false when the customer exits
+        // Flips to false when the customer exits
+        boolean running = true;
 
         while (running) {
             // Show the menu, then wait for the customer to type a choice
             printMenu();
-            String choice = scanner.nextLine().trim();   // trim() removes extra spaces
+            // Read what they typed; trim() removes extra spaces
+            String choice = scanner.nextLine().trim();
 
             switch (choice) {
                 case "1":
                     // New OrderScreen each time = a brand-new empty order
                     OrderScreen orderScreen = new OrderScreen(scanner);
-                    orderScreen.display();   // runs until checkout or cancel, then comes back here
+                    // Runs until checkout or cancel, then comes back here
+                    orderScreen.display();
                     break;
                 case "0":
                     // Say goodbye and stop the loop, which ends the app
@@ -45,18 +49,16 @@ public class HomeScreen {
         }
     }
 
-    // Prints the logo header, then the home menu card
+    // Prints the logo header (mascot, greeting, tip), then the Home card:
+    // orange title bar, numbered option, grey Exit bar, and the "› Choose:" prompt
     private void printMenu() {
-        // mascot, logo, greeting, tip
         Header.printWelcome();
         System.out.println();
-        // orange title bar
         System.out.println(Style.cardHeader("Home"));
-        // numbered option
         System.out.println(Style.cardOption(1, "New order"));
-        // grey exit bar
         System.out.println(Style.cardExit(0, "Exit"));
-        // "› Choose: " (print, not println, so input stays on the same line)
+
+        // print (not println) so the customer types on the same line
         System.out.print(Style.prompt());
     }
 }
