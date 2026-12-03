@@ -5,7 +5,6 @@ public class BLT extends Sandwich {
     public BLT() {
         super(8, "White", true);
 
-
         // Preset toppings
         addTopping(new Topping("Bacon", "meat", false));
         addTopping(new Topping("Cheddar", "cheese", false));

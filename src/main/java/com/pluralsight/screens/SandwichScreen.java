@@ -71,7 +71,6 @@ public class SandwichScreen {
         }
     }
 
-
     // Asks each step in order and returns the finished sandwich
     private Sandwich buildCustom() {
         String bread = pickOption(scanner, "Select your bread:", MenuData.BREADS,
@@ -154,6 +153,5 @@ public class SandwichScreen {
             System.out.println("Removed " + choice);
         }
     }
-
 
 }

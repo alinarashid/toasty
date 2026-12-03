@@ -10,7 +10,6 @@ public class Philly extends Sandwich {
         addTopping(new Topping("Peppers", "regular", false));
         addTopping(new Topping("Mayo", "sauce", false));
 
-
     }
 
     @Override
