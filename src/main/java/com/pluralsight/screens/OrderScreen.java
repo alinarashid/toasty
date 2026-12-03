@@ -52,11 +52,11 @@ public class OrderScreen {
                         checkoutScreen.display(order);
                         ordering = false;
                     } else {
-                        System.out.println("Your order is empty. Add a sandwich, drink, or chips first.");
+                        System.out.println(Style.color("Your order is empty. Add a sandwich, drink, or chips first.", Style.RED));
                     }
                     break;
                 case "0":
-                    System.out.println("Order cancelled.");
+                    System.out.println(Style.color("Order cancelled.", Style.GREY));
                     ordering = false;
                     break;
                 default:
