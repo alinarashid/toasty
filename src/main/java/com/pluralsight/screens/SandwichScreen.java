@@ -98,7 +98,6 @@ public class SandwichScreen {
             ToastAnimation.play(sandwich);
         }
 
-
         return sandwich;
     }
 
