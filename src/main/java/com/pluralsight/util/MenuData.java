@@ -3,7 +3,8 @@ package com.pluralsight.util;
 // All menu items and prices live here, so changing the menu = editing one file
 public class MenuData {
 
-    public static final String SHOP_NAME = "DELI-cious";
+    public static final String SHOP_NAME = "Toasty";
+    public static final String TAGLINE = "code it, load it, toast it";
 
     // ---------- Sandwich options ----------
     public static final String[] BREADS = {"White", "Wheat", "Rye", "Wrap"};

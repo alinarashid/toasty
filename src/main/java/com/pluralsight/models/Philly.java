@@ -10,6 +10,10 @@ public class Philly extends Sandwich {
         addTopping(new Topping("Peppers", "regular", false));
         addTopping(new Topping("Mayo", "sauce", false));
 
+    }
 
+    @Override
+    public String getName() {
+        return "Philly Cheese Steak";
     }
 }

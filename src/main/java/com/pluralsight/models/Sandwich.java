@@ -20,6 +20,12 @@ public class Sandwich implements OrderItem {
         this.toasted = toasted;
     }
 
+    // The sandwich's display name (signature sandwiches override this)
+    // The sandwich's display name (signature sandwiches override this)
+    public String getName() {
+        return "Custom";
+    }
+
     // Adds one topping to the sandwich
     public void addTopping(Topping topping) {
         toppings.add(topping);
@@ -86,8 +92,10 @@ public class Sandwich implements OrderItem {
         }
         desc += " (" + toastLabel + ")";
 
-        // Dash before toppings
-        desc += " - ";
+        // Dash before toppings (only if there are any)
+        if (!toppings.isEmpty()) {
+            desc += " - ";
+        }
 
         // Add each topping name, and (extra) if it's extra
         for (Topping t : toppings) {
