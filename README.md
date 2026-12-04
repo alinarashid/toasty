@@ -135,7 +135,7 @@ src/main/java/com/pluralsight/
 
 ## 📐 Class diagram
 
-![Class diagram](diagrams/class-diagram-v2.png)
+![Class diagram](diagrams/class-diagram-v3.png)
 
 - **OrderItem** is an interface. `Sandwich`, `Drink`, and `Chips` all implement it, so the order can hold any of them in one list.
 - **BLT** and **Philly** extend `Sandwich` and override `getName()`.
