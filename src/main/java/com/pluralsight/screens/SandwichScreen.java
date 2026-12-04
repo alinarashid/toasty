@@ -11,6 +11,7 @@ import com.pluralsight.util.MenuData;
 import com.pluralsight.util.SandwichArt;
 import com.pluralsight.util.Style;
 import com.pluralsight.util.ToastAnimation;
+import com.pluralsight.util.SoundFx;
 
 // Java tools: Arrays (copy a list), List, Scanner (keyboard input)
 import java.util.Arrays;
@@ -146,6 +147,10 @@ public class SandwichScreen {
 
             // Add the topping, then confirm it (ternary adds "(extra)" when needed)
             sandwich.addTopping(new Topping(choice,category, extra));
+
+            // Sizzle for meat, pop for everything else
+            SoundFx.toppingAdded(category);
+
             System.out.println("Added " + choice + (extra ? " (extra)" : ""));
         }
     }
