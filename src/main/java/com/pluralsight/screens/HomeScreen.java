@@ -1,10 +1,12 @@
 package com.pluralsight.screens;
 
-// Helpers: Header (logo + goodbye), InputHelper (friendly errors), Style (colors + cards)
+// Helpers: Header (logo + goodbye), InputHelper (friendly errors), Style (colors + cards), Sounds
 import com.pluralsight.util.Header;
 import com.pluralsight.util.InputHelper;
 import com.pluralsight.util.Style;
+import com.pluralsight.util.SoundFx;
 
+// Keyboard input
 import java.util.Scanner;
 
 // The first screen the customer sees: start a new order or exit
@@ -23,6 +25,9 @@ public class HomeScreen {
     public void display() {
         // Flips to false when the customer exits
         boolean running = true;
+
+        // Welcome sound, once when the app opens
+        SoundFx.intro();
 
         while (running) {
             // Show the menu, then wait for the customer to type a choice
@@ -44,7 +49,7 @@ public class HomeScreen {
                     break;
                 default:
                     // Anything else: show a friendly random error, then loop again
-                    System.out.println(Style.color(InputHelper.oops("1 or 0"), Style.RED));
+                    System.out.println(Style.color(InputHelper.oops("1 or 0 "), Style.RED));
             }
         }
     }

@@ -42,6 +42,10 @@ public class ToastAnimation {
             }
         }
         System.out.println("   " + Style.color("✔ Toasted to perfection!", Style.GREEN));
+
+        // Ding! The toast is done
+        SoundFx.toastDone();
+
         pause(700);
     }
 
