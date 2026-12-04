@@ -23,6 +23,7 @@ Built in **Java 17** with **IntelliJ** and **Maven** as Capstone 2 for the Year 
 - 🔥 **Toasting animation**: the bread turns golden step by step
 - 🧾 **Thermal-style receipt** with a "How did we do? ★★★★★" footer
 - 🎨 **Card-style menus** with colors and a step tracker while you build
+- 🔊 **Sound effects**: a welcome chime, a sizzle for meat, a pop for other toppings, a ding when the toast is done, and a bell when the order is confirmed
 - 👋 **Time-of-day greeting**, random tips, friendly error messages, and a goodbye screen
 
 ---
@@ -126,6 +127,7 @@ src/main/java/com/pluralsight/
     ├── PixelArt         turns patterns into terminal pixels
     ├── SandwichArt      draws the sandwich layer by layer
     ├── ToastAnimation   the toasting animation
+    ├── SoundFx          plays the sound effects (.wav files in resources/sounds)
     └── ReceiptWriter    builds and saves the receipt
 ```
 
@@ -166,6 +168,7 @@ A sandwich adds up its bread and toppings, a drink looks up its size, and chips 
 - "✔ Added" confirmations and an "are you sure?" before cancelling
 - "Make it a meal" upsell (sandwich + drink + chips)
 - Remove an item from the order
+- A different sound for every topping (crunchy lettuce, squeezy sauce)
 - Use enums for sizes and topping categories
 - Load the menu from a CSV file, so the same app could run different shops
 
