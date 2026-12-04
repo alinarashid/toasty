@@ -7,6 +7,7 @@ import com.pluralsight.util.MenuData;
 import com.pluralsight.util.ReceiptWriter;
 import com.pluralsight.util.InputHelper;
 import com.pluralsight.util.Style;
+import com.pluralsight.util.SoundFx;
 
 import java.util.List;
 import java.util.Scanner;
@@ -14,9 +15,12 @@ import java.util.Scanner;
 // Shows the order as a solid card, asks for a name, then confirm or cancel
 public class CheckoutScreen {
 
+    // How wide the order card is
     private static final int WIDTH = 44;
+    // Brown color for detail lines
     private static final String TOPPING_TEXT = "\u001B[38;5;137m";   // softer brown for details
 
+    // The shared Scanner
     private Scanner scanner;
 
     public CheckoutScreen(Scanner scanner) {
@@ -24,13 +28,17 @@ public class CheckoutScreen {
     }
 
     public void display(Order order) {
+        // Fresh screen: It feels like a real kiosk moving to the next page
         Style.clearScreen();
         System.out.println();
+        // Small title
         System.out.println(" " + Style.color(MenuData.SHOP_NAME, Style.ORANGE) + Style.color(" · checkout", Style.GREY));
         System.out.println();
         printOrderCard(order);
 
+        // Ask for a name
         String name = askName();
+        // Save it in the order
         order.setCustomerName(name);
 
         while (true) {
@@ -44,6 +52,10 @@ public class CheckoutScreen {
             if (choice.equals("1")) {
                 System.out.println();
                 ReceiptWriter.saveReceipt(order);
+
+                // Happy bell: the order is confirmed
+                SoundFx.orderConfirmed();
+
                 System.out.println();
                 System.out.println(" " + Style.color("✔ Thanks, " + name + "! We'll call you when it's toasty 🍞", Style.GREEN));
                 System.out.println(" " + Style.color("Ready in about " + order.getEstimatedMinutes() + " minutes.", Style.GREY));
